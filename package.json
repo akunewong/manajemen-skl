@@ -1,0 +1,39 @@
+{
+  "name": "sms-ma-bahrul-ulum",
+  "version": "0.1.0-tahap1",
+  "private": true,
+  "description": "Sistem Manajemen Sekolah V1.0 — MA Bahrul Ulum (frontend Tahap 1)",
+  "scripts": {
+    "build": "node build.js",
+    "build:prod": "node build.js --strict",
+    "dev": "node build.js --watch",
+    "preview": "node build.js --serve",
+    "test:responsive": "node scripts/test-responsive.js",
+    "test:backend": "node scripts/schema-tool.js validate && node scripts/test-setup-mock.js && node scripts/test-permission-mock.js && node scripts/test-auth-mock.js && node scripts/test-masterdata-mock.js && node scripts/test-4c-mock.js && node scripts/test-4d-mock.js && node scripts/test-4e-mock.js && node scripts/test-5-mock.js && node scripts/test-6a-mock.js && node scripts/test-6b-mock.js && node scripts/test-6c-mock.js && node scripts/test-6d-mock.js && node scripts/test-7-mock.js && node scripts/test-8-mock.js",
+    "test:mutate-4d": "node scripts/mutate-4d.js",
+    "test:mutate-4e": "node scripts/mutate-4e.js",
+    "test:mutate-5": "node scripts/mutate-5.js",
+    "test:mutate-6a": "node scripts/mutate-6a.js",
+    "test:mutate-6b": "node scripts/mutate-6b.js",
+    "test:mutate-6c": "node scripts/mutate-6c.js",
+    "test:mutate-6d": "node scripts/mutate-6d.js",
+    "test:mutate-7": "node scripts/mutate-7.js",
+    "test:mutate-8": "node scripts/mutate-8.js",
+    "test:frontend": "node scripts/test-frontend-session.js",
+    "test:mutate-frontend": "node scripts/mutate-frontend.js",
+    "build:api": "node build.js --api=$API_URL",
+    "test:e2e": "node scripts/test-e2e-login.js"
+  },
+  "dependencies": {
+    "gsap": "^3.12.5",
+    "lenis": "^1.1.13",
+    "motion": "^11.11.13"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "playwright": "^1.48.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,222 @@
+/* ==========================================================================
+   DESIGN TOKENS
+   - Tiga tema visual × dua mode (terang/gelap). Mode "Sistem" di-resolve oleh JS menjadi data-mode.
+   - Selector memakai atribut pada ELEMEN MANA PUN (bukan hanya :root) sehingga kartu pratinjau tema
+     dapat menampilkan tema/mode lain secara lokal tanpa menulis ulang komponen.
+   - Komponen hanya membaca token semantik (--surface, --text, --primary, ...), tidak ada warna keras di komponen.
+   ========================================================================== */
+
+/* ---------- Font (5 pilihan, masing-masing dengan fallback sistem) ---------- */
+:root, [data-font] { --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif; }
+[data-font="jakarta"] { --font-sans: "Plus Jakarta Sans", "Avenir Next", "Segoe UI", system-ui, -apple-system, Roboto, Arial, "Noto Sans", sans-serif; }
+[data-font="manrope"] { --font-sans: "Manrope", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif; }
+[data-font="dmsans"]  { --font-sans: "DM Sans", "Avenir", "Segoe UI", system-ui, -apple-system, Roboto, Arial, "Noto Sans", sans-serif; }
+[data-font="nunito"]  { --font-sans: "Nunito Sans", "Trebuchet MS", "Segoe UI", system-ui, -apple-system, Roboto, Arial, "Noto Sans", sans-serif; }
+
+/* ---------- Token non-warna (sama untuk semua tema) ---------- */
+:root {
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-md: 1rem;
+  --fs-lg: 1.125rem;
+  --fs-xl: clamp(1.25rem, 1.12rem + 0.55vw, 1.5rem);
+  --fs-2xl: clamp(1.5rem, 1.25rem + 1.1vw, 2rem);
+
+  --sp-1: 0.25rem; --sp-2: 0.5rem; --sp-3: 0.75rem; --sp-4: 1rem; --sp-5: 1.25rem; --sp-6: 1.5rem; --sp-8: 2rem;
+  --gap: clamp(0.75rem, 0.5rem + 1vw, 1.25rem);
+  --pad: clamp(1rem, 0.6rem + 1.6vw, 1.75rem);
+
+  --tap: 2.75rem;            /* target sentuh minimal 44px */
+  --ctl-h: 2.5rem;           /* tinggi kontrol pada pointer halus */
+  --topbar-h: 3.5rem;
+  --sb-w: 17rem;
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+@media (pointer: coarse) { :root { --ctl-h: var(--tap); } }
+
+/* ==========================================================================
+   GLASSMORPHISM
+   ========================================================================== */
+[data-theme="glass"][data-mode="light"] {
+  --bg: #e8f1ee;
+  --bg-deco: radial-gradient(48rem 32rem at 100% -8%, rgba(242, 193, 78, 0.16), transparent 62%), radial-gradient(46rem 34rem at -8% 6%, rgba(11, 110, 90, 0.14), transparent 62%);
+  --surface: rgba(255, 255, 255, 0.72);
+  --surface-solid: #f5f9f8;
+  --surface-2: rgba(11, 110, 90, 0.06);
+  --line: rgba(17, 38, 31, 0.12);
+  --card-border: 1px solid rgba(255, 255, 255, 0.75);
+  --card-shadow: 0 1px 2px rgba(17, 38, 31, 0.05), 0 10px 28px -14px rgba(17, 38, 31, 0.22);
+  --card-blur: 14px;
+  --raised: none;
+  --raised-pressed: none;
+  --inset: none;
+  --sidebar-bg: rgba(255, 255, 255, 0.6);
+  --topbar-bg: rgba(240, 247, 245, 0.8);
+  --text: #11261f;
+  --text-2: #44594f;
+  --primary: #0b6e5a; --primary-strong: #085946; --on-primary: #ffffff;
+  --primary-soft: #d6eee6; --on-primary-soft: #07503f;
+  --accent: #c98a12; --accent-soft: #fbedc9; --on-accent-soft: #6b4300;
+  --ok: #1b6e3a;   --ok-soft: #daf2e2;
+  --warn: #8a5300; --warn-soft: #fbe9c3;
+  --bad: #b3261e;  --bad-soft: #fde2df;
+  --info: #1b5aa0; --info-soft: #dbe8f7;
+  --field-bg: rgba(255, 255, 255, 0.9); --field-line: #74877e;
+  --focus: #0b6e5a;
+  --overlay: rgba(8, 20, 16, 0.5);
+  --radius-card: 1rem; --radius-ctl: 0.625rem; --radius-chip: 0.4rem;
+}
+[data-theme="glass"][data-mode="dark"] {
+  --bg: #0a1411;
+  --bg-deco: radial-gradient(48rem 32rem at 100% -8%, rgba(240, 185, 90, 0.07), transparent 62%), radial-gradient(46rem 34rem at -8% 6%, rgba(79, 209, 165, 0.10), transparent 62%);
+  --surface: rgba(22, 38, 32, 0.68);
+  --surface-solid: #16251f;
+  --surface-2: rgba(255, 255, 255, 0.045);
+  --line: rgba(255, 255, 255, 0.11);
+  --card-border: 1px solid rgba(255, 255, 255, 0.09);
+  --card-shadow: 0 12px 32px -16px rgba(0, 0, 0, 0.75);
+  --card-blur: 14px;
+  --raised: none; --raised-pressed: none; --inset: none;
+  --sidebar-bg: rgba(14, 26, 22, 0.72);
+  --topbar-bg: rgba(10, 20, 17, 0.8);
+  --text: #e7f2ee;
+  --text-2: #9db4aa;
+  --primary: #4fd1a5; --primary-strong: #7be3c0; --on-primary: #04241a;
+  --primary-soft: #1c3a31; --on-primary-soft: #8ae8c8;
+  --accent: #f0b95a; --accent-soft: #3a2d10; --on-accent-soft: #f4cd84;
+  --ok: #7bd493;   --ok-soft: #1a3a26;
+  --warn: #f2bb62; --warn-soft: #3a2c0f;
+  --bad: #ff9187;  --bad-soft: #45201e;
+  --info: #86bcf5; --info-soft: #1b3350;
+  --field-bg: rgba(255, 255, 255, 0.05); --field-line: #6f8a7f;
+  --focus: #7be3c0;
+  --overlay: rgba(0, 0, 0, 0.62);
+  --radius-card: 1rem; --radius-ctl: 0.625rem; --radius-chip: 0.4rem;
+}
+
+/* ==========================================================================
+   CLAYMORPHISM
+   ========================================================================== */
+[data-theme="clay"][data-mode="light"] {
+  --bg: #f1e9de;
+  --bg-deco: none;
+  --surface: #fbf6ee;
+  --surface-solid: #fbf6ee;
+  --surface-2: #f3eadd;
+  --line: rgba(90, 62, 24, 0.13);
+  --card-border: 1px solid rgba(255, 255, 255, 0.8);
+  --card-shadow: 10px 10px 22px rgba(168, 140, 100, 0.28), -8px -8px 18px rgba(255, 255, 255, 0.85), inset -4px -4px 8px rgba(168, 140, 100, 0.1), inset 4px 4px 8px rgba(255, 255, 255, 0.9);
+  --card-blur: 0px;
+  --raised: 5px 5px 11px rgba(168, 140, 100, 0.34), -4px -4px 9px rgba(255, 255, 255, 0.9), inset -2px -2px 4px rgba(0, 0, 0, 0.08), inset 2px 2px 4px rgba(255, 255, 255, 0.4);
+  --raised-pressed: inset 3px 3px 7px rgba(0, 0, 0, 0.18), inset -2px -2px 5px rgba(255, 255, 255, 0.3);
+  --inset: inset 3px 3px 7px rgba(168, 140, 100, 0.28), inset -3px -3px 7px rgba(255, 255, 255, 0.9);
+  --sidebar-bg: #f6efe4;
+  --topbar-bg: rgba(241, 233, 222, 0.9);
+  --text: #2b2118;
+  --text-2: #64574a;
+  --primary: #0f7a5f; --primary-strong: #0a6049; --on-primary: #ffffff;
+  --primary-soft: #d9eadf; --on-primary-soft: #0a4f3c;
+  --accent: #d99a1d; --accent-soft: #f8e6bd; --on-accent-soft: #6a4400;
+  --ok: #23703a;   --ok-soft: #dcefd9;
+  --warn: #8a5200; --warn-soft: #f8e3bb;
+  --bad: #a8321f;  --bad-soft: #f8dcd3;
+  --info: #245b9c; --info-soft: #dbe7f5;
+  --field-bg: #f6efe4; --field-line: #8c7c68;
+  --focus: #0f7a5f;
+  --overlay: rgba(43, 33, 24, 0.5);
+  --radius-card: 1.5rem; --radius-ctl: 1rem; --radius-chip: 0.625rem;
+}
+[data-theme="clay"][data-mode="dark"] {
+  --bg: #1f1d1b;
+  --bg-deco: none;
+  --surface: #2a2725;
+  --surface-solid: #2a2725;
+  --surface-2: #332f2c;
+  --line: rgba(255, 255, 255, 0.09);
+  --card-border: 1px solid rgba(255, 255, 255, 0.04);
+  --card-shadow: 10px 10px 22px rgba(0, 0, 0, 0.5), -6px -6px 16px rgba(255, 255, 255, 0.035), inset -3px -3px 7px rgba(0, 0, 0, 0.25), inset 3px 3px 7px rgba(255, 255, 255, 0.04);
+  --card-blur: 0px;
+  --raised: 5px 5px 11px rgba(0, 0, 0, 0.5), -4px -4px 9px rgba(255, 255, 255, 0.04), inset -2px -2px 4px rgba(0, 0, 0, 0.25), inset 2px 2px 4px rgba(255, 255, 255, 0.06);
+  --raised-pressed: inset 3px 3px 7px rgba(0, 0, 0, 0.5), inset -2px -2px 5px rgba(255, 255, 255, 0.05);
+  --inset: inset 3px 3px 7px rgba(0, 0, 0, 0.5), inset -3px -3px 7px rgba(255, 255, 255, 0.05);
+  --sidebar-bg: #262321;
+  --topbar-bg: rgba(31, 29, 27, 0.9);
+  --text: #f2ebe2;
+  --text-2: #b8ab9c;
+  --primary: #55d6aa; --primary-strong: #82e6c5; --on-primary: #052a1f;
+  --primary-soft: #1f3d33; --on-primary-soft: #8fe8c9;
+  --accent: #f1bd5e; --accent-soft: #413113; --on-accent-soft: #f6d28f;
+  --ok: #7fd69a;   --ok-soft: #1f3a28;
+  --warn: #f3bd66; --warn-soft: #41300f;
+  --bad: #ff9a8f;  --bad-soft: #4a2321;
+  --info: #8abff6; --info-soft: #1e3450;
+  --field-bg: #211f1d; --field-line: #8d8174;
+  --focus: #82e6c5;
+  --overlay: rgba(0, 0, 0, 0.62);
+  --radius-card: 1.5rem; --radius-ctl: 1rem; --radius-chip: 0.625rem;
+}
+
+/* ==========================================================================
+   NEOMORPHISM
+   ========================================================================== */
+[data-theme="neo"][data-mode="light"] {
+  --bg: #e4e9ee;
+  --bg-deco: none;
+  --surface: #e4e9ee;
+  --surface-solid: #e4e9ee;
+  --surface-2: #dbe1e7;
+  --line: rgba(28, 41, 51, 0.12);
+  --card-border: 1px solid transparent;
+  --card-shadow: 8px 8px 16px #c2c9d0, -8px -8px 16px #ffffff;
+  --card-blur: 0px;
+  --raised: 5px 5px 10px #c2c9d0, -5px -5px 10px #ffffff;
+  --raised-pressed: inset 3px 3px 6px #c2c9d0, inset -3px -3px 6px #ffffff;
+  --inset: inset 4px 4px 8px #c2c9d0, inset -4px -4px 8px #ffffff;
+  --sidebar-bg: #e4e9ee;
+  --topbar-bg: rgba(228, 233, 238, 0.92);
+  --text: #1c2933;
+  --text-2: #455561;
+  --primary: #0b6b53; --primary-strong: #08533f; --on-primary: #ffffff;
+  --primary-soft: #d0e5de; --on-primary-soft: #07503f;
+  --accent: #b97a10; --accent-soft: #f1e0b6; --on-accent-soft: #6a4400;
+  --ok: #1b6e3a;   --ok-soft: #d2e9da;
+  --warn: #8a5300; --warn-soft: #efdfba;
+  --bad: #b3261e;  --bad-soft: #f1d6d3;
+  --info: #1b5aa0; --info-soft: #d1e0f0;
+  --field-bg: #e4e9ee; --field-line: #6f7d8a;
+  --focus: #0b6b53;
+  --overlay: rgba(28, 41, 51, 0.5);
+  --radius-card: 1.125rem; --radius-ctl: 0.75rem; --radius-chip: 0.5rem;
+}
+[data-theme="neo"][data-mode="dark"] {
+  --bg: #24292f;
+  --bg-deco: none;
+  --surface: #24292f;
+  --surface-solid: #24292f;
+  --surface-2: #2b3138;
+  --line: rgba(255, 255, 255, 0.1);
+  --card-border: 1px solid transparent;
+  --card-shadow: 8px 8px 16px #171a1e, -8px -8px 16px #313840;
+  --card-blur: 0px;
+  --raised: 5px 5px 10px #171a1e, -5px -5px 10px #313840;
+  --raised-pressed: inset 3px 3px 6px #171a1e, inset -3px -3px 6px #313840;
+  --inset: inset 4px 4px 8px #171a1e, inset -4px -4px 8px #313840;
+  --sidebar-bg: #24292f;
+  --topbar-bg: rgba(36, 41, 47, 0.92);
+  --text: #e8edf2;
+  --text-2: #a7b3be;
+  --primary: #52d3a8; --primary-strong: #7fe3c3; --on-primary: #04241a;
+  --primary-soft: #213b36; --on-primary-soft: #8fe8c9;
+  --accent: #f0b95a; --accent-soft: #3a3020; --on-accent-soft: #f4cd84;
+  --ok: #7bd493;   --ok-soft: #213a2c;
+  --warn: #f2bb62; --warn-soft: #3a3020;
+  --bad: #ff9187;  --bad-soft: #402625;
+  --info: #86bcf5; --info-soft: #213448;
+  --field-bg: #24292f; --field-line: #7d8b97;
+  --focus: #7fe3c3;
+  --overlay: rgba(0, 0, 0, 0.62);
+  --radius-card: 1.125rem; --radius-ctl: 0.75rem; --radius-chip: 0.5rem;
+}
+
+/* Aliran fallback bila atribut belum terpasang (tidak seharusnya terjadi) */
+html:not([data-theme]) { color-scheme: light; }

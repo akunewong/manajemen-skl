@@ -22,7 +22,8 @@
     "test:frontend": "node scripts/test-frontend-session.js",
     "test:mutate-frontend": "node scripts/mutate-frontend.js",
     "build:api": "node build.js --api=$API_URL",
-    "test:e2e": "node scripts/test-e2e-login.js"
+    "test:e2e": "node scripts/test-e2e-login.js && node scripts/test-e2e-akun.js && node scripts/test-e2e-master.js",
+    "bundle:backend": "node scripts/bundle-backend.js"
   },
   "dependencies": {
     "gsap": "^3.12.5",

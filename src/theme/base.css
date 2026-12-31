@@ -1,0 +1,89 @@
+/* ==========================================================================
+   BASE: reset ringan, tipografi, utilitas. Mobile-first.
+   Tidak ada lebar tetap desktop, tidak ada transform: scale pada aplikasi, tidak ada zoom paksa.
+   ========================================================================== */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--topbar-h) + 1rem);
+  overflow-x: clip;               /* jaring pengaman; sumber overflow tetap diperbaiki di komponen */
+}
+html.is-scroll-locked, html.is-scroll-locked body { overflow: hidden; }
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: var(--fs-md);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+/* Dekorasi latar (halus) dipisah agar tidak memakai background-attachment: fixed (berat di ponsel). */
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: var(--bg-deco);
+}
+
+img, svg, video, canvas { max-width: 100%; }
+h1, h2, h3, h4, p { margin: 0; }
+h1 { font-size: var(--fs-2xl); line-height: 1.2; letter-spacing: -0.015em; font-weight: 700; }
+h2 { font-size: var(--fs-xl); line-height: 1.25; letter-spacing: -0.01em; font-weight: 650; }
+h3 { font-size: var(--fs-lg); line-height: 1.3; font-weight: 650; }
+h4 { font-size: var(--fs-md); font-weight: 650; }
+a { color: var(--primary); text-underline-offset: 0.15em; }
+a:hover { color: var(--primary-strong); }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+table { border-collapse: collapse; }
+hr { border: 0; border-top: 1px solid var(--line); margin: var(--sp-4) 0; }
+
+:focus { outline: none; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+
+.skip-link {
+  position: fixed; left: 0.5rem; top: -4rem; z-index: 200;
+  background: var(--primary); color: var(--on-primary); padding: 0.6rem 1rem; border-radius: var(--radius-ctl);
+}
+.skip-link:focus { top: 0.5rem; }
+
+.sr-only {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+/* Utilitas */
+.muted { color: var(--text-2); }
+.small { font-size: var(--fs-sm); }
+.xs { font-size: var(--fs-xs); }
+.strong { font-weight: 600; }
+.num { font-variant-numeric: tabular-nums; }
+.nowrap { white-space: nowrap; }
+.truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.wrap-anywhere { overflow-wrap: anywhere; }
+.stack { display: grid; gap: var(--gap); align-content: start; }
+.stack-sm { display: grid; gap: var(--sp-2); }
+.row { display: flex; align-items: center; gap: var(--sp-3); flex-wrap: wrap; min-width: 0; }
+.row--between { justify-content: space-between; }
+.grow { flex: 1 1 0; min-width: 0; }
+[hidden] { display: none !important; }
+
+/* Pustaka scroll halus (Lenis) */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+/* Hormati preferensi gerak berkurang */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important; animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important; scroll-behavior: auto !important;
+  }
+}
